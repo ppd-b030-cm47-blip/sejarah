@@ -1,0 +1,1086 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PdP Interaktif Sejarah Tingkatan 5</title>
+  <style>
+    :root {
+      --ink: #172026;
+      --muted: #5a6872;
+      --line: #d8e0e5;
+      --bg: #f7f9f8;
+      --paper: #ffffff;
+      --teal: #0f766e;
+      --teal-2: #ccfbf1;
+      --coral: #c2410c;
+      --amber: #b45309;
+      --blue: #1d4ed8;
+      --green: #15803d;
+      --rose: #be123c;
+      --shadow: 0 12px 30px rgba(23, 32, 38, .10);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, rgba(15, 118, 110, .09), transparent 340px),
+        var(--bg);
+    }
+    button, input, textarea, select { font: inherit; }
+    button { cursor: pointer; }
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 286px minmax(0, 1fr);
+    }
+    aside {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 18px;
+      background: #102326;
+      color: #f8fafc;
+      overflow: auto;
+    }
+    .brand {
+      display: grid;
+      gap: 7px;
+      padding: 10px 8px 16px;
+      border-bottom: 1px solid rgba(255,255,255,.14);
+      margin-bottom: 14px;
+    }
+    .brand h1 { margin: 0; font-size: 1.28rem; line-height: 1.18; }
+    .brand p { margin: 0; color: #bfd3d1; font-size: .9rem; line-height: 1.45; }
+    .side-label {
+      margin: 18px 8px 8px;
+      color: #a8c8c5;
+      font-size: .76rem;
+      text-transform: uppercase;
+      font-weight: 800;
+    }
+    .chapter-list { display: grid; gap: 7px; }
+    .chapter-btn {
+      width: 100%;
+      text-align: left;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 10px;
+      color: #eaf8f6;
+      background: rgba(255,255,255,.06);
+    }
+    .chapter-btn:hover, .chapter-btn.active {
+      background: #f8fafc;
+      color: #102326;
+      border-color: rgba(255,255,255,.4);
+    }
+    .chapter-btn b { display: block; font-size: .82rem; }
+    .chapter-btn span { display: block; margin-top: 2px; font-size: .74rem; line-height: 1.25; }
+    main { padding: 26px; min-width: 0; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 18px;
+    }
+    .title-block h2 { margin: 0 0 8px; font-size: clamp(1.55rem, 3vw, 2.7rem); line-height: 1.05; }
+    .title-block p { margin: 0; color: var(--muted); max-width: 860px; line-height: 1.55; }
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(78px, 1fr));
+      gap: 8px;
+      min-width: 280px;
+    }
+    .metric {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px;
+      box-shadow: var(--shadow);
+    }
+    .metric b { display: block; font-size: 1.15rem; }
+    .metric span { color: var(--muted); font-size: .78rem; }
+    .tabs {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin: 14px 0 20px;
+    }
+    .tab {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+      color: var(--ink);
+      min-height: 40px;
+      padding: 9px 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tab svg, .tool svg { width: 18px; height: 18px; stroke-width: 2; }
+    .tab.active {
+      background: var(--teal);
+      color: #fff;
+      border-color: var(--teal);
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .section, .card, .quiz-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+    .section { padding: 18px; }
+    .section h3 { margin: 0 0 12px; font-size: 1.08rem; }
+    .section p, .section li { line-height: 1.58; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .chip {
+      border-radius: 999px;
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      background: #f8fafc;
+      color: #334155;
+      font-size: .85rem;
+    }
+    .note-list { margin: 0; padding-left: 20px; }
+    .note-list li { margin: 9px 0; }
+    .standard {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .standard div {
+      border-left: 4px solid var(--teal);
+      background: #eefdfa;
+      padding: 10px 12px;
+      border-radius: 0 8px 8px 0;
+      line-height: 1.5;
+    }
+    .mindmap {
+      min-height: 560px;
+      padding: 18px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: auto 1fr 1fr;
+      gap: 14px;
+    }
+    .mind-center {
+      grid-column: 1 / -1;
+      background: #102326;
+      color: white;
+      border-radius: 8px;
+      padding: 18px;
+      text-align: center;
+      display: grid;
+      place-items: center;
+    }
+    .mind-node {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      min-height: 150px;
+      background: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+    .mind-node::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 7px;
+      background: var(--node-color, var(--teal));
+    }
+    .mind-node h4 { margin: 8px 0 8px; }
+    .mind-node p { margin: 0; color: var(--muted); line-height: 1.45; }
+    .flash-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: 16px;
+      align-items: start;
+    }
+    .flash-card {
+      min-height: 340px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 28px;
+      background: #102326;
+      color: white;
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+    .flash-card button {
+      border: 0;
+      background: transparent;
+      color: inherit;
+      width: 100%;
+      min-height: 260px;
+      display: grid;
+      place-items: center;
+      font-size: clamp(1.25rem, 3vw, 2.1rem);
+      font-weight: 800;
+      line-height: 1.22;
+    }
+    .flash-tools, .quiz-tools {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .tool {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 8px;
+      min-height: 40px;
+      padding: 8px 12px;
+      display: inline-flex;
+      gap: 7px;
+      align-items: center;
+    }
+    .tool.primary { background: var(--teal); border-color: var(--teal); color: white; }
+    .tool.warn { background: #fff7ed; border-color: #fed7aa; color: #9a3412; }
+    .mini-list { display: grid; gap: 8px; }
+    .mini-item {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px;
+      background: #fff;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .set-btn {
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      padding: 12px;
+      margin-bottom: 8px;
+    }
+    .set-btn.active { border-color: var(--teal); background: var(--teal-2); }
+    .quiz-card { padding: 16px; margin-bottom: 12px; }
+    .quiz-card h4 { margin: 0 0 12px; line-height: 1.35; }
+    .answers { display: grid; gap: 8px; }
+    label.answer {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px;
+      background: #fff;
+      line-height: 1.42;
+    }
+    label.answer:has(input:checked) { border-color: var(--teal); background: #effdfa; }
+    textarea.short {
+      width: 100%;
+      min-height: 92px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px;
+      resize: vertical;
+    }
+    .feedback {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 8px;
+      background: #f8fafc;
+      color: var(--muted);
+      display: none;
+      line-height: 1.45;
+    }
+    .feedback.show { display: block; }
+    .scorebox {
+      padding: 14px;
+      background: #102326;
+      color: white;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+    .enrich-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .enrich-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    .enrich-card h3 { margin: 0 0 8px; font-size: 1rem; }
+    .tag {
+      display: inline-flex;
+      padding: 5px 8px;
+      background: #fef3c7;
+      border-radius: 999px;
+      color: #78350f;
+      font-size: .76rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .workspace {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .workspace textarea {
+      min-height: 170px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      resize: vertical;
+    }
+    .rubric {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      background: #f8fafc;
+    }
+    .rubric ul { margin: 8px 0 0; padding-left: 18px; }
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      max-width: 320px;
+      background: #102326;
+      color: white;
+      padding: 12px 14px;
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      transform: translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: .2s ease;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    @media (max-width: 980px) {
+      .app { grid-template-columns: 1fr; }
+      aside {
+        position: static;
+        height: auto;
+      }
+      .chapter-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .topbar, .grid-2, .flash-wrap, .quiz-layout, .workspace {
+        grid-template-columns: 1fr;
+        display: grid;
+      }
+      .meta { min-width: 0; }
+      .mindmap, .enrich-grid { grid-template-columns: 1fr; }
+      .mind-center { grid-column: auto; }
+    }
+    @media (max-width: 560px) {
+      main { padding: 16px; }
+      aside { padding: 14px; }
+      .chapter-list { grid-template-columns: 1fr; }
+      .meta { grid-template-columns: 1fr; }
+      .tabs { display: grid; grid-template-columns: 1fr 1fr; }
+      .tab { justify-content: center; padding: 9px 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside>
+      <div class="brand">
+        <h1>Sejarah Tingkatan 5</h1>
+        <p>Aplikasi PdP interaktif berasaskan Bab 1 hingga Bab 10 dan penjajaran DSKP KSSM.</p>
+      </div>
+      <div class="side-label">Pilih Bab</div>
+      <div id="chapterList" class="chapter-list"></div>
+      <div class="side-label">Mod Guru</div>
+      <button class="chapter-btn" id="resetProgress" type="button"><b>Set semula kemajuan</b><span>Kosongkan skor kuiz dan catatan murid.</span></button>
+    </aside>
+
+    <main>
+      <div class="topbar">
+        <div class="title-block">
+          <h2 id="chapterTitle"></h2>
+          <p id="chapterIntro"></p>
+        </div>
+        <div class="meta">
+          <div class="metric"><b id="noteCount">0</b><span>idea utama</span></div>
+          <div class="metric"><b id="cardCount">0</b><span>kad imbas</span></div>
+          <div class="metric"><b id="scoreMetric">0%</b><span>skor terbaik</span></div>
+        </div>
+      </div>
+
+      <nav class="tabs" aria-label="Bahagian aplikasi">
+        <button class="tab active" data-panel="notes" type="button"><span data-icon="book"></span>Nota</button>
+        <button class="tab" data-panel="mind" type="button"><span data-icon="network"></span>Peta Minda</button>
+        <button class="tab" data-panel="cards" type="button"><span data-icon="cards"></span>Flash Cards</button>
+        <button class="tab" data-panel="quiz" type="button"><span data-icon="check"></span>Kuiz</button>
+        <button class="tab" data-panel="enrich" type="button"><span data-icon="spark"></span>Pengayaan</button>
+      </nav>
+
+      <section id="notes" class="panel active"></section>
+      <section id="mind" class="panel"></section>
+      <section id="cards" class="panel"></section>
+      <section id="quiz" class="panel"></section>
+      <section id="enrich" class="panel"></section>
+    </main>
+  </div>
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const icons = {
+      book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z"/></svg>',
+      network: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="m10 7-3.5 9"/><path d="m14 7 3.5 9"/><path d="M8 19h8"/></svg>',
+      cards: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="8" width="14" height="12" rx="2"/><path d="M7 4h12a2 2 0 0 1 2 2v10"/></svg>',
+      check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 6 9 17l-5-5"/></svg>',
+      spark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg>',
+      arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>',
+      shuffle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.8a6 6 0 0 0 5-2.7l6.4-9.6A6 6 0 0 1 20.2 3H22"/><path d="M2 6h1.8a6 6 0 0 1 5 2.7l.7 1"/></svg>',
+      save: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg>'
+    };
+
+    const chapters = [
+      {
+        id: 1,
+        title: "Kedaulatan Negara",
+        intro: "Memahami maksud, ciri dan kepentingan kedaulatan sebagai asas kewujudan negara merdeka.",
+        standard: ["Menerangkan konsep kedaulatan dan jenis kedaulatan.", "Menilai kepentingan mempertahankan kedaulatan negara."],
+        notes: [
+          "Kedaulatan bermaksud kuasa tertinggi sesebuah negara untuk mentadbir tanpa campur tangan kuasa luar.",
+          "Ciri negara berdaulat termasuk mempunyai sempadan, rakyat, kerajaan dan undang-undang.",
+          "Kedaulatan tradisional dikaitkan dengan pemerintahan raja; kedaulatan moden pula berpaksikan negara bangsa dan perlembagaan.",
+          "Kedaulatan undang-undang memastikan setiap pihak tertakluk pada peraturan yang sama.",
+          "Kedaulatan penting untuk keselamatan, kestabilan politik, identiti nasional dan hubungan antarabangsa."
+        ],
+        mind: [
+          ["Konsep", "Kuasa tertinggi negara untuk menentukan hala tuju sendiri."],
+          ["Ciri", "Sempadan, rakyat, kerajaan berkesan dan sistem undang-undang."],
+          ["Jenis", "Tradisional, moden, undang-undang dan antarabangsa."],
+          ["Kepentingan", "Maruah, keselamatan, kestabilan dan pembangunan."],
+          ["Tanggungjawab", "Patuh undang-undang, bersatu dan menolak ancaman luar."]
+        ],
+        cards: [
+          ["Apakah maksud kedaulatan?", "Kuasa tertinggi negara untuk mentadbir dan membuat keputusan sendiri."],
+          ["Nyatakan dua ciri negara berdaulat.", "Sempadan, rakyat, kerajaan atau undang-undang."],
+          ["Mengapa kedaulatan perlu dipertahankan?", "Untuk menjaga maruah, keselamatan dan kestabilan negara."]
+        ],
+        enrichment: "Anda ialah penasihat keselamatan negara. Cadangkan tiga tindakan bukan ketenteraan untuk mengukuhkan kedaulatan dalam era media sosial."
+      },
+      {
+        id: 2,
+        title: "Perlembagaan Persekutuan",
+        intro: "Meneliti sejarah penggubalan, ciri utama dan peranan Perlembagaan Persekutuan sebagai undang-undang tertinggi.",
+        standard: ["Menjelaskan latar belakang Perlembagaan Persekutuan.", "Menghubungkaitkan keluhuran perlembagaan dengan kestabilan negara."],
+        notes: [
+          "Perlembagaan ialah undang-undang tertinggi yang menjadi rujukan pemerintahan dan hak rakyat.",
+          "Perkembangannya berkait dengan undang-undang Negeri-negeri Melayu, Malayan Union, Persekutuan Tanah Melayu 1948 dan kemerdekaan 1957.",
+          "Ciri utama termasuk kerajaan persekutuan, raja berperlembagaan, demokrasi berparlimen, agama Islam dan bahasa Melayu.",
+          "Pindaan perlembagaan membolehkan undang-undang disesuaikan dengan keperluan semasa.",
+          "Keluhuran perlembagaan menuntut semua pihak menghormati prinsip dan batas kuasa yang ditetapkan."
+        ],
+        mind: [
+          ["Asal Usul", "Tradisi undang-undang tempatan dan proses perundingan kemerdekaan."],
+          ["Kedudukan", "Undang-undang tertinggi negara."],
+          ["Kandungan", "Hak, kuasa kerajaan, institusi negara dan identiti nasional."],
+          ["Pindaan", "Dilakukan mengikut prosedur dan keperluan negara."],
+          ["Kepentingan", "Menjamin kestabilan, keadilan dan tadbir urus."]
+        ],
+        cards: [
+          ["Apakah maksud keluhuran perlembagaan?", "Perlembagaan menjadi undang-undang tertinggi dan mesti dipatuhi."],
+          ["Mengapa perlembagaan boleh dipinda?", "Untuk menyesuaikan undang-undang dengan perubahan dan keperluan negara."],
+          ["Nyatakan satu ciri Perlembagaan Persekutuan.", "Raja berperlembagaan, demokrasi berparlimen, Islam agama Persekutuan atau bahasa Melayu."]
+        ],
+        enrichment: "Bandingkan kepentingan hak kebebasan dengan keperluan keselamatan awam. Bina hujah seimbang dalam 120 patah perkataan."
+      },
+      {
+        id: 3,
+        title: "Raja Berperlembagaan dan Demokrasi Berparlimen",
+        intro: "Meneroka kedudukan Yang di-Pertuan Agong, Parlimen, pilihan raya dan amalan demokrasi di Malaysia.",
+        standard: ["Menghuraikan sistem Raja Berperlembagaan dan Demokrasi Berparlimen.", "Menilai kepentingan pengasingan kuasa dan pilihan raya."],
+        notes: [
+          "Raja Berperlembagaan bermaksud raja bertindak mengikut Perlembagaan dan nasihat kerajaan.",
+          "Yang di-Pertuan Agong menjadi Ketua Utama Negara dan mempunyai peranan dalam eksekutif, perundangan serta kehakiman mengikut peruntukan.",
+          "Demokrasi Berparlimen memberi rakyat hak memilih wakil melalui pilihan raya.",
+          "Parlimen terdiri daripada Yang di-Pertuan Agong, Dewan Negara dan Dewan Rakyat.",
+          "Pengasingan kuasa membantu mengelakkan penyalahgunaan kuasa antara badan perundangan, eksekutif dan kehakiman."
+        ],
+        mind: [
+          ["Institusi Raja", "Simbol perpaduan, kesinambungan dan kedaulatan negara."],
+          ["Parlimen", "Menggubal undang-undang dan membahaskan dasar."],
+          ["Pilihan Raya", "Rakyat memilih wakil dan kerajaan."],
+          ["Kuasa", "Eksekutif, perundangan dan kehakiman saling mengimbangi."],
+          ["Amalan", "Toleransi, musyawarah dan hormat keputusan demokrasi."]
+        ],
+        cards: [
+          ["Apakah Demokrasi Berparlimen?", "Sistem pemerintahan yang membolehkan rakyat memilih wakil ke Parlimen."],
+          ["Siapakah Ketua Utama Negara?", "Yang di-Pertuan Agong."],
+          ["Mengapa pengasingan kuasa penting?", "Untuk mengimbangi kuasa dan mengurangkan risiko salah guna kuasa."]
+        ],
+        enrichment: "Rancang simulasi pilihan raya kelas yang adil. Nyatakan peraturan kempen, proses pengundian dan cara menangani bantahan."
+      },
+      {
+        id: 4,
+        title: "Sistem Persekutuan",
+        intro: "Memahami pembahagian kuasa antara Kerajaan Persekutuan dan Kerajaan Negeri serta kerjasama pentadbiran.",
+        standard: ["Menjelaskan maksud sistem persekutuan.", "Menganalisis kepentingan kerjasama Persekutuan dan Negeri."],
+        notes: [
+          "Sistem Persekutuan membahagikan kuasa pemerintahan antara Kerajaan Persekutuan dan Kerajaan Negeri.",
+          "Senarai Persekutuan, Senarai Negeri dan Senarai Bersama menentukan bidang kuasa masing-masing.",
+          "Pembahagian kuasa membolehkan pentadbiran lebih tersusun dan mengambil kira keperluan setempat.",
+          "Kerjasama berlaku dalam pembangunan, keselamatan, alam sekitar, kesihatan dan pendidikan.",
+          "Hubungan baik antara peringkat kerajaan membantu kestabilan politik dan keberkesanan dasar awam."
+        ],
+        mind: [
+          ["Maksud", "Kuasa dibahagi antara pusat dan negeri."],
+          ["Senarai Kuasa", "Persekutuan, Negeri dan Bersama."],
+          ["Pentadbiran", "Mengurus kepentingan nasional dan tempatan."],
+          ["Kerjasama", "Pembangunan, keselamatan dan kesejahteraan rakyat."],
+          ["Cabaran", "Penyelarasan sumber, bidang kuasa dan keutamaan."]
+        ],
+        cards: [
+          ["Apakah sistem persekutuan?", "Sistem pembahagian kuasa antara kerajaan pusat dan negeri."],
+          ["Nyatakan tiga senarai kuasa.", "Senarai Persekutuan, Senarai Negeri dan Senarai Bersama."],
+          ["Mengapa negeri masih penting?", "Negeri memahami keperluan setempat dan mengurus bidang kuasa tertentu."]
+        ],
+        enrichment: "Pilih satu isu banjir, perumahan atau alam sekitar. Bina pelan kerjasama Persekutuan-Negeri dengan peranan setiap pihak."
+      },
+      {
+        id: 5,
+        title: "Pembentukan Malaysia",
+        intro: "Menghuraikan idea, proses, reaksi dan kepentingan pembentukan Malaysia pada tahun 1963.",
+        standard: ["Menerangkan faktor dan proses pembentukan Malaysia.", "Menilai reaksi tempatan dan antarabangsa terhadap pembentukan Malaysia."],
+        notes: [
+          "Idea pembentukan Malaysia bertujuan memperkukuh keselamatan, mempercepat kemerdekaan wilayah dan membina kerjasama ekonomi.",
+          "Prosesnya melibatkan rundingan, Jawatankuasa Setia Kawan Malaysia, Suruhanjaya Cobbold, Jawatankuasa Antara Kerajaan dan referendum Singapura.",
+          "Reaksi penduduk berbeza mengikut wilayah kerana pertimbangan politik, ekonomi dan identiti tempatan.",
+          "Indonesia melancarkan konfrontasi manakala Filipina membuat tuntutan terhadap Sabah.",
+          "Malaysia diisytiharkan pada 16 September 1963 melibatkan Persekutuan Tanah Melayu, Sabah, Sarawak dan Singapura."
+        ],
+        mind: [
+          ["Faktor", "Keselamatan, kemerdekaan, ekonomi dan keseimbangan penduduk."],
+          ["Proses", "Rundingan, tinjauan pandangan dan persetujuan antara kerajaan."],
+          ["Reaksi", "Sokongan, kebimbangan dan tentangan."],
+          ["Cabaran", "Konfrontasi Indonesia dan tuntutan Filipina."],
+          ["Kesan", "Negara baharu dengan kepelbagaian wilayah dan masyarakat."]
+        ],
+        cards: [
+          ["Bilakah Malaysia dibentuk?", "16 September 1963."],
+          ["Apakah peranan Suruhanjaya Cobbold?", "Meninjau pandangan penduduk Sabah dan Sarawak tentang pembentukan Malaysia."],
+          ["Nyatakan satu cabaran luar.", "Konfrontasi Indonesia atau tuntutan Filipina terhadap Sabah."]
+        ],
+        enrichment: "Hasilkan kenyataan media tahun 1963 untuk meyakinkan rakyat tentang pembentukan Malaysia sambil menjawab satu kebimbangan utama."
+      },
+      {
+        id: 6,
+        title: "Cabaran Selepas Pembentukan Malaysia",
+        intro: "Menilai cabaran politik, ekonomi, sosial dan keselamatan selepas pembentukan Malaysia.",
+        standard: ["Menghuraikan cabaran selepas pembentukan Malaysia.", "Mencadangkan langkah mengukuhkan perpaduan dan kestabilan."],
+        notes: [
+          "Malaysia menghadapi cabaran integrasi wilayah, pembangunan tidak seimbang dan ancaman keselamatan.",
+          "Pemisahan Singapura pada 1965 menunjukkan cabaran politik dalam mengurus perbezaan kepentingan.",
+          "Ancaman komunis dan konfrontasi menuntut kesiapsiagaan keselamatan negara.",
+          "Isu perpaduan kaum memerlukan dasar sosial dan ekonomi yang inklusif.",
+          "Pembangunan Sabah dan Sarawak diberi perhatian melalui kemudahan asas, pendidikan dan hubungan pentadbiran."
+        ],
+        mind: [
+          ["Politik", "Pemisahan Singapura dan pengurusan kepentingan wilayah."],
+          ["Keselamatan", "Ancaman komunis dan konfrontasi."],
+          ["Ekonomi", "Ketidakseimbangan pembangunan antara wilayah."],
+          ["Sosial", "Perpaduan kaum dan integrasi nasional."],
+          ["Langkah", "Dasar pembangunan, keselamatan dan pendidikan."]
+        ],
+        cards: [
+          ["Bilakah Singapura berpisah daripada Malaysia?", "9 Ogos 1965."],
+          ["Nyatakan satu cabaran sosial.", "Perpaduan kaum atau integrasi wilayah."],
+          ["Mengapa pembangunan wilayah penting?", "Untuk mengurangkan jurang dan mengukuhkan rasa kebersamaan."]
+        ],
+        enrichment: "Anda menyertai mesyuarat kabinet 1966. Susun tiga keutamaan dasar untuk mengurangkan jurang pembangunan wilayah."
+      },
+      {
+        id: 7,
+        title: "Membina Kesejahteraan Negara",
+        intro: "Memahami usaha membina perpaduan, keselamatan, kesihatan dan kesejahteraan sosial.",
+        standard: ["Menerangkan dasar untuk membina kesejahteraan rakyat.", "Menilai peranan rakyat dalam mengukuhkan perpaduan."],
+        notes: [
+          "Kesejahteraan negara merangkumi perpaduan, keselamatan, pendidikan, kesihatan dan kualiti hidup.",
+          "Rukun Negara menjadi prinsip pembentukan masyarakat yang bersatu dan beretika.",
+          "Dasar pendidikan kebangsaan membantu membina identiti nasional melalui bahasa, kurikulum dan sekolah.",
+          "Dasar sosial dan kesihatan meningkatkan taraf hidup serta mengurangkan ketidaksamaan.",
+          "Rakyat berperanan menjaga keharmonian, menghormati kepelbagaian dan menyertai aktiviti komuniti."
+        ],
+        mind: [
+          ["Perpaduan", "Rukun Negara, toleransi dan identiti nasional."],
+          ["Pendidikan", "Bahasa, kurikulum dan peluang pembelajaran."],
+          ["Kesihatan", "Perkhidmatan asas dan gaya hidup sihat."],
+          ["Keselamatan", "Ketenteraman awam dan tanggungjawab bersama."],
+          ["Komuniti", "Sukarelawan, kejiranan dan hormat kepelbagaian."]
+        ],
+        cards: [
+          ["Apakah tujuan Rukun Negara?", "Membentuk perpaduan dan prinsip hidup rakyat Malaysia."],
+          ["Nyatakan unsur kesejahteraan negara.", "Perpaduan, pendidikan, kesihatan, keselamatan atau kualiti hidup."],
+          ["Bagaimana murid menyumbang kepada kesejahteraan?", "Menghormati rakan, mematuhi peraturan dan aktif dalam komuniti."]
+        ],
+        enrichment: "Reka kempen sekolah selama seminggu untuk mengukuhkan perpaduan. Masukkan objektif, aktiviti dan indikator kejayaan."
+      },
+      {
+        id: 8,
+        title: "Membina Kemakmuran Negara",
+        intro: "Meneliti dasar pembangunan ekonomi, pembasmian kemiskinan dan penyusunan semula masyarakat.",
+        standard: ["Menerangkan dasar ekonomi negara.", "Menilai kesan pembangunan terhadap kemakmuran dan keadilan sosial."],
+        notes: [
+          "Kemakmuran negara dibina melalui pertumbuhan ekonomi, pengagihan kekayaan dan peningkatan taraf hidup.",
+          "Dasar Ekonomi Baru memberi tumpuan kepada pembasmian kemiskinan dan penyusunan semula masyarakat.",
+          "Pembangunan luar bandar, pertanian, perindustrian dan pendidikan menyokong mobiliti sosial.",
+          "Rancangan pembangunan lima tahun digunakan untuk menyusun strategi pembangunan negara.",
+          "Kemakmuran yang mampan perlu mengambil kira alam sekitar, teknologi dan keseimbangan wilayah."
+        ],
+        mind: [
+          ["Pertumbuhan", "Perindustrian, pertanian moden dan pelaburan."],
+          ["Keadilan", "Pembasmian kemiskinan dan peluang ekonomi."],
+          ["Rancangan", "Pelan pembangunan jangka sederhana."],
+          ["Modal Insan", "Pendidikan, kemahiran dan inovasi."],
+          ["Mampan", "Keseimbangan ekonomi, sosial dan alam sekitar."]
+        ],
+        cards: [
+          ["Apakah dua matlamat DEB?", "Membasmi kemiskinan dan menyusun semula masyarakat."],
+          ["Mengapa pendidikan penting untuk kemakmuran?", "Pendidikan meningkatkan kemahiran, produktiviti dan peluang pekerjaan."],
+          ["Apakah maksud pembangunan mampan?", "Pembangunan yang memenuhi keperluan kini tanpa menjejaskan generasi akan datang."]
+        ],
+        enrichment: "Analisis satu projek pembangunan: siapa mendapat manfaat, siapa mungkin terkesan, dan bagaimana projek itu boleh dibuat lebih adil."
+      },
+      {
+        id: 9,
+        title: "Dasar Luar Malaysia",
+        intro: "Mengkaji prinsip, faktor dan hala tuju dasar luar Malaysia dalam hubungan antarabangsa.",
+        standard: ["Menjelaskan asas dan faktor penggubalan dasar luar.", "Menilai peranan Malaysia dalam pertubuhan antarabangsa."],
+        notes: [
+          "Dasar luar ialah pendirian dan tindakan negara dalam hubungan dengan negara lain.",
+          "Malaysia menekankan keamanan, berkecuali, hormat kedaulatan dan kerjasama antarabangsa.",
+          "Faktor penggubalan termasuk sejarah, geografi, ekonomi, keselamatan, kepimpinan dan kepentingan nasional.",
+          "Malaysia aktif dalam ASEAN, Komanwel, Pertubuhan Bangsa-Bangsa Bersatu dan Pertubuhan Kerjasama Islam.",
+          "Dasar luar yang berkesan membantu perdagangan, keselamatan, imej negara dan penyelesaian konflik."
+        ],
+        mind: [
+          ["Prinsip", "Aman, bebas, berkecuali dan hormat kedaulatan."],
+          ["Faktor", "Sejarah, ekonomi, keselamatan dan kepimpinan."],
+          ["ASEAN", "Kerjasama serantau dan kestabilan Asia Tenggara."],
+          ["PBB/OIC", "Isu global, kemanusiaan dan dunia Islam."],
+          ["Manfaat", "Perdagangan, diplomasi dan reputasi negara."]
+        ],
+        cards: [
+          ["Apakah dasar luar?", "Pendirian dan tindakan negara dalam hubungan antarabangsa."],
+          ["Nyatakan satu pertubuhan antarabangsa disertai Malaysia.", "ASEAN, PBB, Komanwel atau OIC."],
+          ["Mengapa prinsip berkecuali penting?", "Membolehkan Malaysia menjaga kepentingan sendiri tanpa terikat pada blok kuasa."]
+        ],
+        enrichment: "Sebagai diplomat muda, tulis pendirian Malaysia tentang konflik serantau dengan mengekalkan prinsip keamanan dan kedaulatan."
+      },
+      {
+        id: 10,
+        title: "Kecemerlangan Malaysia di Persada Dunia",
+        intro: "Mengiktiraf sumbangan Malaysia dalam sukan, ekonomi, keamanan, kemanusiaan dan pembangunan global.",
+        standard: ["Menghuraikan kejayaan Malaysia pada peringkat antarabangsa.", "Menghubungkaitkan kecemerlangan negara dengan jati diri dan tanggungjawab rakyat."],
+        notes: [
+          "Malaysia mencapai kecemerlangan melalui diplomasi, sukan, ekonomi, pendidikan, keamanan dan misi kemanusiaan.",
+          "Kejayaan antarabangsa meningkatkan imej negara dan keyakinan rakyat.",
+          "Penglibatan dalam misi pengaman dan bantuan kemanusiaan mencerminkan tanggungjawab global Malaysia.",
+          "Pencapaian tokoh dan institusi negara menjadi inspirasi generasi muda.",
+          "Kecemerlangan perlu diteruskan melalui ilmu, integriti, kreativiti dan daya saing."
+        ],
+        mind: [
+          ["Bidang", "Sukan, ekonomi, pendidikan, diplomasi dan kemanusiaan."],
+          ["Imej", "Reputasi baik dan kepercayaan antarabangsa."],
+          ["Tokoh", "Pemimpin, atlet, ilmuwan dan sukarelawan."],
+          ["Nilai", "Disiplin, integriti, inovasi dan patriotisme."],
+          ["Masa Depan", "Daya saing, teknologi dan tanggungjawab global."]
+        ],
+        cards: [
+          ["Apakah maksud persada dunia?", "Peringkat antarabangsa atau arena global."],
+          ["Nyatakan satu bidang kecemerlangan Malaysia.", "Sukan, diplomasi, ekonomi, pendidikan, keamanan atau kemanusiaan."],
+          ["Bagaimana murid menyambung kecemerlangan negara?", "Menguasai ilmu, berdisiplin, berintegriti dan kreatif."]
+        ],
+        enrichment: "Pilih seorang tokoh Malaysia. Jelaskan nilai yang boleh dicontohi dan cara nilai itu diterjemah dalam projek sekolah."
+      }
+    ];
+
+    const quizSets = [
+      {
+        name: "Set 1: Asas",
+        level: "Mengingat dan memahami",
+        questions: [
+          { type: "mcq", q: "Apakah maksud kedaulatan negara?", options: ["Kuasa tertinggi negara untuk mentadbir sendiri", "Sistem perdagangan antarabangsa", "Perjanjian antara negeri sahaja", "Kawasan yang tiada undang-undang"], answer: 0, explain: "Kedaulatan ialah kuasa tertinggi negara untuk menentukan pemerintahan sendiri." },
+          { type: "tf", q: "Perlembagaan Persekutuan ialah undang-undang tertinggi negara.", answer: true, explain: "Semua undang-undang dan tindakan kerajaan tertakluk kepada perlembagaan." },
+          { type: "mcq", q: "Parlimen Malaysia terdiri daripada Yang di-Pertuan Agong, Dewan Negara dan ____.", options: ["Dewan Rakyat", "Majlis Raja-Raja", "Kabinet Negeri", "Mahkamah Rayuan"], answer: 0, explain: "Dewan Rakyat ialah komponen Parlimen bersama Dewan Negara dan Yang di-Pertuan Agong." },
+          { type: "multi", q: "Pilih ciri negara berdaulat.", options: ["Rakyat", "Sempadan", "Kerajaan", "Tiada undang-undang"], answer: [0,1,2], explain: "Negara berdaulat mempunyai rakyat, sempadan, kerajaan dan undang-undang." },
+          { type: "short", q: "Nyatakan tarikh pembentukan Malaysia.", keywords: ["16 september 1963", "16/9/1963", "16.9.1963"], explain: "Malaysia diisytiharkan pada 16 September 1963." },
+          { type: "mcq", q: "Apakah dua matlamat utama Dasar Ekonomi Baru?", options: ["Membasmi kemiskinan dan menyusun semula masyarakat", "Membina empayar dan menutup sekolah", "Menghapuskan pilihan raya dan parlimen", "Mengurangkan diplomasi dan perdagangan"], answer: 0, explain: "DEB menumpukan pembasmian kemiskinan dan penyusunan semula masyarakat." }
+        ]
+      },
+      {
+        name: "Set 2: Sederhana",
+        level: "Mengaplikasi dan menganalisis",
+        questions: [
+          { type: "mcq", q: "Isu pencemaran sungai melibatkan bidang negeri dan pusat. Prinsip manakah paling sesuai digunakan?", options: ["Kerjasama dalam Senarai Bersama", "Kuasa mutlak satu pihak sahaja", "Menangguhkan tindakan sehingga pilihan raya", "Mengabaikan bidang kuasa tempatan"], answer: 0, explain: "Isu alam sekitar memerlukan penyelarasan dan kerjasama antara peringkat kerajaan." },
+          { type: "multi", q: "Pilih faktor yang mempengaruhi dasar luar Malaysia.", options: ["Kepentingan ekonomi", "Keselamatan negara", "Sejarah dan geografi", "Larangan hubungan antarabangsa"], answer: [0,1,2], explain: "Dasar luar dipengaruhi kepentingan nasional, keselamatan, sejarah, geografi dan kepimpinan." },
+          { type: "mcq", q: "Mengapakah Suruhanjaya Cobbold penting dalam pembentukan Malaysia?", options: ["Meninjau pandangan penduduk Sabah dan Sarawak", "Menggubal Rukun Negara", "Menubuhkan Dewan Negara", "Menyusun semula masyarakat melalui DEB"], answer: 0, explain: "Suruhanjaya Cobbold mendapatkan pandangan rakyat Sabah dan Sarawak." },
+          { type: "tf", q: "Pemisahan Singapura menunjukkan bahawa pembentukan negara tidak terlepas daripada cabaran politik.", answer: true, explain: "Peristiwa 1965 ialah contoh cabaran politik selepas pembentukan Malaysia." },
+          { type: "short", q: "Berikan satu sebab pendidikan penting untuk perpaduan negara.", keywords: ["bahasa", "kurikulum", "identiti", "toleransi", "perpaduan", "nilai"], explain: "Pendidikan menyatukan murid melalui bahasa, kurikulum, nilai dan pengalaman bersama." },
+          { type: "mcq", q: "Tindakan manakah menunjukkan prinsip keluhuran perlembagaan?", options: ["Kerajaan bertindak mengikut kuasa yang diperuntukkan", "Pemimpin bebas mengetepikan mahkamah", "Rakyat tidak perlu mematuhi undang-undang", "Pilihan raya dibatalkan tanpa sebab"], answer: 0, explain: "Keluhuran perlembagaan bermaksud semua pihak tertakluk pada perlembagaan." }
+        ]
+      },
+      {
+        name: "Set 3: Tinggi",
+        level: "Menilai dan mencipta",
+        questions: [
+          { type: "short", q: "Sebuah berita palsu mendakwa kedaulatan negara tidak penting dalam dunia global. Tulis satu hujah balas yang kukuh.", keywords: ["keselamatan", "maruah", "undang-undang", "identiti", "stabil", "campur tangan"], explain: "Jawapan kuat mengaitkan kedaulatan dengan keselamatan, maruah, undang-undang dan kestabilan." },
+          { type: "multi", q: "Pilih tindakan terbaik untuk menangani jurang pembangunan wilayah secara adil.", options: ["Meningkatkan infrastruktur asas", "Memperluas pendidikan dan latihan", "Mengabaikan suara komuniti setempat", "Menggalakkan pelaburan seimbang"], answer: [0,1,3], explain: "Pembangunan adil memerlukan infrastruktur, modal insan dan pelaburan yang mengambil kira keperluan setempat." },
+          { type: "mcq", q: "Dalam konflik antarabangsa, pendekatan manakah paling selari dengan dasar luar Malaysia?", options: ["Diplomasi, keamanan dan hormat kedaulatan", "Campur tangan ketenteraan tanpa mandat", "Memutuskan semua hubungan luar", "Menyokong mana-mana kuasa besar tanpa pertimbangan"], answer: 0, explain: "Malaysia lazimnya menekankan diplomasi, keamanan dan prinsip kedaulatan." },
+          { type: "short", q: "Cadangkan satu indikator untuk mengukur kejayaan kempen perpaduan sekolah.", keywords: ["penyertaan", "soal selidik", "kerjasama", "konflik", "kehadiran", "projek"], explain: "Indikator boleh berupa kadar penyertaan, hasil soal selidik, pengurangan konflik atau kualiti projek bersama." },
+          { type: "mcq", q: "Apakah risiko jika pengasingan kuasa tidak dihormati?", options: ["Penyalahgunaan kuasa lebih mudah berlaku", "Pilihan raya menjadi lebih telus", "Mahkamah semakin bebas", "Hak rakyat lebih terjamin secara automatik"], answer: 0, explain: "Tanpa imbangan kuasa, penyalahgunaan kuasa dan ketidakadilan lebih berisiko." },
+          { type: "short", q: "Cipta satu cadangan ringkas untuk mengekalkan kecemerlangan Malaysia di persada dunia.", keywords: ["inovasi", "integriti", "pendidikan", "teknologi", "disiplin", "kerjasama", "bakat"], explain: "Cadangan boleh menekankan inovasi, pendidikan, integriti, teknologi dan pembangunan bakat." }
+        ]
+      }
+    ];
+
+    const colors = ["#0f766e", "#1d4ed8", "#c2410c", "#15803d", "#be123c", "#b45309"];
+    const state = {
+      chapter: 1,
+      panel: "notes",
+      flashIndex: 0,
+      flashBack: false,
+      quizSet: 0,
+      progress: JSON.parse(localStorage.getItem("sejT5Progress") || "{}")
+    };
+
+    const $ = (sel) => document.querySelector(sel);
+    const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+    const current = () => chapters.find(c => c.id === state.chapter);
+    const saveProgress = () => localStorage.setItem("sejT5Progress", JSON.stringify(state.progress));
+    const escapeHtml = (value) => String(value).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[m]));
+
+    function toast(message) {
+      const el = $("#toast");
+      el.textContent = message;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    function initIcons() {
+      $$("[data-icon]").forEach(el => el.innerHTML = icons[el.dataset.icon] || "");
+    }
+
+    function renderChapterList() {
+      $("#chapterList").innerHTML = chapters.map(ch => `
+        <button class="chapter-btn ${ch.id === state.chapter ? "active" : ""}" data-chapter="${ch.id}" type="button">
+          <b>Bab ${ch.id}</b><span>${escapeHtml(ch.title)}</span>
+        </button>
+      `).join("");
+      $$(".chapter-btn[data-chapter]").forEach(btn => btn.addEventListener("click", () => {
+        state.chapter = Number(btn.dataset.chapter);
+        state.flashIndex = 0;
+        state.flashBack = false;
+        render();
+      }));
+    }
+
+    function renderHeader(ch) {
+      $("#chapterTitle").textContent = `Bab ${ch.id}: ${ch.title}`;
+      $("#chapterIntro").textContent = ch.intro;
+      $("#noteCount").textContent = ch.notes.length;
+      $("#cardCount").textContent = ch.cards.length;
+      const best = state.progress[`best-${ch.id}`] || 0;
+      $("#scoreMetric").textContent = `${best}%`;
+    }
+
+    function renderNotes(ch) {
+      $("#notes").innerHTML = `
+        <div class="grid-2">
+          <article class="section">
+            <h3>Nota Ringkas Interaktif</h3>
+            <ol class="note-list">
+              ${ch.notes.map(n => `<li>${escapeHtml(n)}</li>`).join("")}
+            </ol>
+            <div class="chips">
+              ${ch.mind.map(m => `<span class="chip">${escapeHtml(m[0])}</span>`).join("")}
+            </div>
+          </article>
+          <aside class="section">
+            <h3>Penjajaran DSKP</h3>
+            <div class="standard">
+              ${ch.standard.map(s => `<div>${escapeHtml(s)}</div>`).join("")}
+            </div>
+            <div class="standard">
+              <div><b>Cadangan PdP:</b> Mulakan dengan soalan pencetus, bincang nota secara berkumpulan, kemudian lengkapkan kuiz atau aktiviti KBAT.</div>
+            </div>
+          </aside>
+        </div>
+      `;
+    }
+
+    function renderMind(ch) {
+      $("#mind").innerHTML = `
+        <div class="section mindmap">
+          <div class="mind-center"><h3>Peta Minda Bab ${ch.id}: ${escapeHtml(ch.title)}</h3></div>
+          ${ch.mind.map((m, i) => `
+            <div class="mind-node" style="--node-color:${colors[i % colors.length]}">
+              <h4>${escapeHtml(m[0])}</h4>
+              <p>${escapeHtml(m[1])}</p>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderCards(ch) {
+      const card = ch.cards[state.flashIndex % ch.cards.length];
+      $("#cards").innerHTML = `
+        <div class="flash-wrap">
+          <div>
+            <div class="flash-card">
+              <button id="flipCard" type="button" aria-label="Balikkan kad imbas">
+                ${escapeHtml(state.flashBack ? card[1] : card[0])}
+              </button>
+            </div>
+            <div class="flash-tools">
+              <button class="tool" id="prevCard" type="button">${icons.arrow}Sebelum</button>
+              <button class="tool primary" id="flipCard2" type="button">${icons.cards}Balikkan</button>
+              <button class="tool" id="nextCard" type="button">Seterusnya${icons.arrow}</button>
+              <button class="tool warn" id="shuffleCard" type="button">${icons.shuffle}Rawak</button>
+            </div>
+          </div>
+          <div class="section">
+            <h3>Senarai Kad</h3>
+            <div class="mini-list">
+              ${ch.cards.map((c, i) => `<button class="mini-item" data-card="${i}" type="button"><b>Kad ${i + 1}</b><br>${escapeHtml(c[0])}</button>`).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+      $("#flipCard").addEventListener("click", flipCard);
+      $("#flipCard2").addEventListener("click", flipCard);
+      $("#prevCard").addEventListener("click", () => moveCard(-1));
+      $("#nextCard").addEventListener("click", () => moveCard(1));
+      $("#shuffleCard").addEventListener("click", () => {
+        state.flashIndex = Math.floor(Math.random() * ch.cards.length);
+        state.flashBack = false;
+        renderCards(ch);
+      });
+      $$("[data-card]").forEach(btn => btn.addEventListener("click", () => {
+        state.flashIndex = Number(btn.dataset.card);
+        state.flashBack = false;
+        renderCards(ch);
+      }));
+    }
+
+    function flipCard() {
+      state.flashBack = !state.flashBack;
+      renderCards(current());
+    }
+
+    function moveCard(delta) {
+      const ch = current();
+      state.flashIndex = (state.flashIndex + delta + ch.cards.length) % ch.cards.length;
+      state.flashBack = false;
+      renderCards(ch);
+    }
+
+    function renderQuiz(ch) {
+      const set = quizSets[state.quizSet];
+      $("#quiz").innerHTML = `
+        <div class="quiz-layout">
+          <aside class="section">
+            <h3>Set Kuiz</h3>
+            ${quizSets.map((s, i) => `
+              <button class="set-btn ${i === state.quizSet ? "active" : ""}" data-set="${i}" type="button">
+                <b>${escapeHtml(s.name)}</b><br><span>${escapeHtml(s.level)}</span>
+              </button>
+            `).join("")}
+            <div class="scorebox" id="scoreBox">Jawab semua soalan, kemudian semak jawapan.</div>
+          </aside>
+          <form id="quizForm">
+            ${set.questions.map((q, i) => quizQuestion(q, i)).join("")}
+            <div class="quiz-tools">
+              <button class="tool primary" type="submit">${icons.check}Semak Jawapan</button>
+              <button class="tool" id="clearQuiz" type="button">Kosongkan</button>
+            </div>
+          </form>
+        </div>
+      `;
+      initIcons();
+      $$("[data-set]").forEach(btn => btn.addEventListener("click", () => {
+        state.quizSet = Number(btn.dataset.set);
+        renderQuiz(ch);
+      }));
+      $("#quizForm").addEventListener("submit", checkQuiz);
+      $("#clearQuiz").addEventListener("click", () => renderQuiz(ch));
+    }
+
+    function quizQuestion(q, i) {
+      if (q.type === "short") {
+        return `
+          <div class="quiz-card" data-q="${i}" data-type="short">
+            <h4>${i + 1}. ${escapeHtml(q.q)}</h4>
+            <textarea class="short" name="q${i}" placeholder="Tulis jawapan ringkas di sini"></textarea>
+            <div class="feedback"></div>
+          </div>
+        `;
+      }
+      if (q.type === "tf") {
+        return `
+          <div class="quiz-card" data-q="${i}" data-type="tf">
+            <h4>${i + 1}. ${escapeHtml(q.q)}</h4>
+            <div class="answers">
+              <label class="answer"><input type="radio" name="q${i}" value="true"> Betul</label>
+              <label class="answer"><input type="radio" name="q${i}" value="false"> Salah</label>
+            </div>
+            <div class="feedback"></div>
+          </div>
+        `;
+      }
+      const inputType = q.type === "multi" ? "checkbox" : "radio";
+      return `
+        <div class="quiz-card" data-q="${i}" data-type="${q.type}">
+          <h4>${i + 1}. ${escapeHtml(q.q)}</h4>
+          <div class="answers">
+            ${q.options.map((op, idx) => `<label class="answer"><input type="${inputType}" name="q${i}" value="${idx}"> ${escapeHtml(op)}</label>`).join("")}
+          </div>
+          <div class="feedback"></div>
+        </div>
+      `;
+    }
+
+    function checkQuiz(event) {
+      event.preventDefault();
+      const set = quizSets[state.quizSet];
+      let correct = 0;
+      set.questions.forEach((q, i) => {
+        const card = $(`.quiz-card[data-q="${i}"]`);
+        const feedback = card.querySelector(".feedback");
+        let ok = false;
+        if (q.type === "mcq") {
+          const picked = $(`input[name="q${i}"]:checked`);
+          ok = picked && Number(picked.value) === q.answer;
+        } else if (q.type === "tf") {
+          const picked = $(`input[name="q${i}"]:checked`);
+          ok = picked && (picked.value === "true") === q.answer;
+        } else if (q.type === "multi") {
+          const picked = $$(`input[name="q${i}"]:checked`).map(x => Number(x.value)).sort().join(",");
+          ok = picked === q.answer.slice().sort().join(",");
+        } else {
+          const text = card.querySelector("textarea").value.toLowerCase();
+          ok = q.keywords.some(k => text.includes(k));
+        }
+        if (ok) correct++;
+        feedback.className = "feedback show";
+        feedback.style.background = ok ? "#ecfdf5" : "#fff1f2";
+        feedback.style.color = ok ? "#166534" : "#9f1239";
+        feedback.textContent = `${ok ? "Tepat." : "Semak semula."} ${q.explain}`;
+      });
+      const percent = Math.round((correct / set.questions.length) * 100);
+      $("#scoreBox").innerHTML = `<b>Skor: ${correct}/${set.questions.length} (${percent}%)</b><br>${percent >= 80 ? "Cemerlang. Teruskan dengan aktiviti KBAT." : percent >= 50 ? "Baik. Ulang kaji soalan yang belum tepat." : "Cuba baca nota dan peta minda semula sebelum mencuba lagi."}`;
+      const key = `best-${state.chapter}`;
+      state.progress[key] = Math.max(state.progress[key] || 0, percent);
+      saveProgress();
+      renderHeader(current());
+      toast("Skor kuiz telah direkodkan.");
+    }
+
+    function renderEnrich(ch) {
+      const activities = [
+        ["Analisis Isu", ch.enrichment],
+        ["Debat Mini", `Bina dua hujah menyokong dan dua hujah membantah berkaitan tema "${ch.title}". Gunakan bukti sejarah, kesan dan nilai warganegara.`],
+        ["Produk Kreatif", `Hasilkan poster digital, skrip ucapan atau infografik satu halaman yang menerangkan kepentingan ${ch.title.toLowerCase()} kepada generasi muda.`]
+      ];
+      $("#enrich").innerHTML = `
+        <div class="enrich-grid">
+          ${activities.map((a, i) => `
+            <article class="enrich-card">
+              <span class="tag">KBAT ${i + 1}</span>
+              <h3>${escapeHtml(a[0])}</h3>
+              <p>${escapeHtml(a[1])}</p>
+            </article>
+          `).join("")}
+        </div>
+        <div class="workspace">
+          <textarea id="studentWork" placeholder="Ruang jawapan murid"></textarea>
+          <div class="rubric">
+            <b>Rubrik ringkas</b>
+            <ul>
+              <li>Fakta sejarah tepat dan relevan.</li>
+              <li>Hujah mempunyai sebab, kesan dan contoh.</li>
+              <li>Cadangan realistik serta menunjukkan nilai patriotisme.</li>
+              <li>Penyampaian jelas, tersusun dan kreatif.</li>
+            </ul>
+            <div class="flash-tools">
+              <button class="tool primary" id="saveWork" type="button">${icons.save}Simpan Catatan</button>
+              <button class="tool" id="copyPrompt" type="button">Salin Tugasan</button>
+            </div>
+          </div>
+        </div>
+      `;
+      const workKey = `work-${ch.id}`;
+      $("#studentWork").value = state.progress[workKey] || "";
+      $("#saveWork").addEventListener("click", () => {
+        state.progress[workKey] = $("#studentWork").value;
+        saveProgress();
+        toast("Catatan murid disimpan dalam pelayar.");
+      });
+      $("#copyPrompt").addEventListener("click", async () => {
+        await navigator.clipboard.writeText(activities.map(a => `${a[0]}: ${a[1]}`).join("\n\n"));
+        toast("Tugasan telah disalin.");
+      });
+    }
+
+    function renderPanels(ch) {
+      renderNotes(ch);
+      renderMind(ch);
+      renderCards(ch);
+      renderQuiz(ch);
+      renderEnrich(ch);
+      $$(".panel").forEach(panel => panel.classList.toggle("active", panel.id === state.panel));
+      $$(".tab").forEach(tab => tab.classList.toggle("active", tab.dataset.panel === state.panel));
+    }
+
+    function render() {
+      const ch = current();
+      renderChapterList();
+      renderHeader(ch);
+      renderPanels(ch);
+      initIcons();
+    }
+
+    $$(".tab").forEach(tab => tab.addEventListener("click", () => {
+      state.panel = tab.dataset.panel;
+      renderPanels(current());
+    }));
+
+    $("#resetProgress").addEventListener("click", () => {
+      if (confirm("Set semula semua skor dan catatan?")) {
+        state.progress = {};
+        saveProgress();
+        render();
+        toast("Kemajuan telah dikosongkan.");
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
